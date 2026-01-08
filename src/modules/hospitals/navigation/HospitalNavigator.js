@@ -13,6 +13,7 @@ import AntDesignIcon from 'react-native-vector-icons/AntDesign';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { View } from 'react-native';
 import { COLORS } from '../../../config/constants';
+import VideoCall from '../../video-call/VideoCall';
 
 const HospitalTabNavigator = () => {
   const Tab = createBottomTabNavigator();
@@ -104,6 +105,7 @@ const HospitalStackNavigator = () => {
     >
       <Stack.Screen name="HospitalsTab" component={HospitalTabNavigator} />
       <Stack.Screen name="HospitalsScreen" component={HospitalsScreen} />
+      <Stack.Screen name="Video" component={VideoCall} />
     </Stack.Navigator>
   );
 };

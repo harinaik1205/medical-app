@@ -8,6 +8,7 @@ import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.BV.LinearGradient.LinearGradientPackage; 
 
+
 class MainApplication : Application(), ReactApplication {
 
   override val reactHost: ReactHost by lazy {
@@ -23,6 +24,7 @@ class MainApplication : Application(), ReactApplication {
   }
 
   override fun onCreate() {
+
     super.onCreate()
     loadReactNative(this)
   }

@@ -16,6 +16,12 @@ const HospitalsHomeScreen = () => {
           });
         }}
       />
+      <Button
+        title="Go to video call"
+        onPress={() => {
+          navigation.navigate('Video');
+        }}
+      />
     </SafeAreaView>
   );
 };

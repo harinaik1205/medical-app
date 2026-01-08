@@ -34,6 +34,7 @@ export default function EnterMobileNumberScreen({ navigation }) {
 
       const resp = await sendOtp(phone);
 
+      console.log(resp);
       setLoading(false);
 
       if (resp.success) {

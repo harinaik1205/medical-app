@@ -19,7 +19,6 @@ export default function LoginScreen({ navigation }) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  
   const [showCodes, setShowCodes] = useState(false);
   const [countryCode, setCountryCode] = useState('+91');
 
@@ -48,14 +47,15 @@ export default function LoginScreen({ navigation }) {
 
     try {
       setLoading(true);
-      await authApi.sendOtp({ phone: value }); 
+      const res = await authApi.sendOtp({ phone: value });
       setLoading(false);
+      console.log(res.data);
 
       navigation.navigate('OTP', { phone: value });
     } catch (err) {
+      console.log(err.response.data);
       setLoading(false);
-      setError('Something went wrong');
-
+      setError(err.response.data.message || 'Something went wrong');
     }
   };
 
@@ -64,15 +64,15 @@ export default function LoginScreen({ navigation }) {
       <StatusBar barStyle="dark-content" />
 
       <View style={styles.container}>
-        <Image
-          source={require('../../assets/logo.png')}
-          style={styles.logo}
-        />
+        <Image source={require('../../assets/logo.png')} style={styles.logo} />
 
         {/* TOGGLE */}
         <View style={styles.toggleWrap}>
           <TouchableOpacity
-            style={[styles.toggleBtn, activeTab === 'phone' && styles.activeToggle]}
+            style={[
+              styles.toggleBtn,
+              activeTab === 'phone' && styles.activeToggle,
+            ]}
             onPress={() => {
               setActiveTab('phone');
               setValue('');
@@ -83,7 +83,10 @@ export default function LoginScreen({ navigation }) {
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.toggleBtn, activeTab === 'email' && styles.activeToggle]}
+            style={[
+              styles.toggleBtn,
+              activeTab === 'email' && styles.activeToggle,
+            ]}
             onPress={() => {
               setActiveTab('email');
               setValue('');
@@ -129,7 +132,6 @@ export default function LoginScreen({ navigation }) {
             </View>
           )}
 
-          
           {activeTab === 'email' && (
             <Ionicons
               name="mail-outline"
@@ -143,7 +145,9 @@ export default function LoginScreen({ navigation }) {
             style={styles.input}
             placeholder={activeTab === 'phone' ? 'Enter number' : 'Enter email'}
             placeholderTextColor="#9CA3AF"
-            keyboardType={activeTab === 'phone' ? 'number-pad' : 'email-address'}
+            keyboardType={
+              activeTab === 'phone' ? 'number-pad' : 'email-address'
+            }
             autoCapitalize="none"
             maxLength={activeTab === 'phone' ? 10 : 50}
             value={value}
@@ -198,7 +202,7 @@ const styles = StyleSheet.create({
   activeToggle: {
     backgroundColor: '#FFF',
     borderWidth: 1,
-    color:"#2563EB",
+    color: '#2563EB',
     borderColor: '#2563EB',
     borderRadius: scale(30),
   },

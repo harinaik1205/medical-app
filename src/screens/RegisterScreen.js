@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   View,
   Text,
@@ -7,20 +7,19 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInput,
-} from "react-native";
-import Ionicons from "react-native-vector-icons/Ionicons";
-import PrimaryButton from "../components/PrimaryButton";
-import { COLORS } from "../config/constants";
-import useAuth from "../hooks/useAuth";
+} from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import PrimaryButton from '../components/PrimaryButton';
+import { COLORS } from '../config/constants';
+import useAuth from '../hooks/useAuth';
 
 export default function RegisterScreen({ navigation }) {
-  
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
-  const [email, setEmail] = useState("");
-  const [mobile, setMobile] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
+  const [mobile, setMobile] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -30,88 +29,36 @@ export default function RegisterScreen({ navigation }) {
   const [isChecked, setIsChecked] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  const { token } = useAuth()
-  console.log(token)
-
-
+  const { token, handleAuthState } = useAuth();
+  console.log(token);
 
   const validate = () => {
     let temp = {};
     let valid = true;
 
-    if (!firstName) (temp.firstName = "Enter first name"), (valid = false);
-    if (!lastName) (temp.lastName = "Enter last name"), (valid = false);
-    if (!email.includes("@")) (temp.email = "Enter valid email"), (valid = false);
+    if (!firstName) (temp.firstName = 'Enter first name'), (valid = false);
+    if (!lastName) (temp.lastName = 'Enter last name'), (valid = false);
+    if (!email.includes('@'))
+      (temp.email = 'Enter valid email'), (valid = false);
     if (mobile.length !== 10)
-      (temp.mobile = "Enter valid 10-digit mobile"), (valid = false);
-    if (!password) (temp.password = "Enter password"), (valid = false);
+      (temp.mobile = 'Enter valid 10-digit mobile'), (valid = false);
+    if (!password) (temp.password = 'Enter password'), (valid = false);
     if (password !== confirmPassword)
-      (temp.confirmPassword = "Passwords do not match"), (valid = false);
-    if (!termsAccepted) (temp.terms = "Please accept terms and conditions"), (valid = false);
+      (temp.confirmPassword = 'Passwords do not match'), (valid = false);
+    if (!termsAccepted)
+      (temp.terms = 'Please accept terms and conditions'), (valid = false);
 
     setErrors(temp);
     return valid;
   };
 
-  {/*} const handleRegister = async () => {
-    if (!validate()) return;
-
-    try {
-      await fetch(
-        "https://hospital-backend-1-9jq0.onrender.com/api/hospital/user/auth/register",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            firstName,
-            lastName,
-            email,
-            mobile,
-            password,
-          }),
-        }
-      );
-
-      setSuccessModal(true);
-    } catch (err) {
-      alert("Error: Something went wrong");
-    }
-  };
-  */}
-
   const handleRegister = async () => {
     if (!validate()) return;
 
     try {
-      // const response = await fetch(
-      //   "https://hospital-backend-1-9jq0.onrender.com/api/hospital/user/auth/register",
-      //   {
-      //     method: "POST",
-      //     headers: { "Content-Type": "application/json" },
-      //     body: JSON.stringify({
-      //       firstName,
-      //       lastName,
-      //       email,
-      //       phone: `+91${mobile}`,
-      //       password,
-      //       confirmPassword,
-      //       termsAccepted,
-      //     }),
-      //   }
-      // );
-
-      // const data = await response.json();
-      setAuthState(token)
-
-
-      if (!response.ok) {
-        alert(data.message || "Registration failed");
-        return;
-      }
-
-      setSuccessModal(true);
+      handleAuthState(true);
     } catch (err) {
-      alert("Network error");
+      alert('Network error');
     }
   };
 
@@ -128,7 +75,6 @@ export default function RegisterScreen({ navigation }) {
           value={firstName}
           onChangeText={setFirstName}
         />
-
       </View>
       {errors.firstName && <Text style={styles.error}>{errors.firstName}</Text>}
 
@@ -147,7 +93,6 @@ export default function RegisterScreen({ navigation }) {
           value={lastName}
           onChangeText={setLastName}
         />
-
       </View>
       {errors.lastName && <Text style={styles.error}>{errors.lastName}</Text>}
 
@@ -161,7 +106,6 @@ export default function RegisterScreen({ navigation }) {
           onChangeText={setEmail}
           keyboardType="email-address"
         />
-
       </View>
       {errors.email && <Text style={styles.error}>{errors.email}</Text>}
 
@@ -176,7 +120,6 @@ export default function RegisterScreen({ navigation }) {
           keyboardType="number-pad"
           maxLength={10}
         />
-
       </View>
       {errors.mobile && <Text style={styles.error}>{errors.mobile}</Text>}
 
@@ -193,7 +136,7 @@ export default function RegisterScreen({ navigation }) {
 
         <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
           <Ionicons
-            name={showPassword ? "eye-off-outline" : "eye-outline"}
+            name={showPassword ? 'eye-off-outline' : 'eye-outline'}
             size={22}
             color="#7D8A99"
           />
@@ -216,7 +159,7 @@ export default function RegisterScreen({ navigation }) {
           onPress={() => setShowConfirmPassword(!showConfirmPassword)}
         >
           <Ionicons
-            name={showConfirmPassword ? "eye-off-outline" : "eye-outline"}
+            name={showConfirmPassword ? 'eye-off-outline' : 'eye-outline'}
             size={22}
             color="#7D8A99"
           />
@@ -232,14 +175,21 @@ export default function RegisterScreen({ navigation }) {
         onPress={() => setTermsAccepted(!termsAccepted)}
       >
         <Ionicons
-          name={termsAccepted ? "checkbox-outline" : "square-outline"}
+          name={termsAccepted ? 'checkbox-outline' : 'square-outline'}
           size={20}
-          color={termsAccepted ? "green" : "red"}
+          color={termsAccepted ? 'green' : 'red'}
         />
         {/*<Text style={styles.termsText}>
           I agree to the medidoc Terms of Service and Privacy Policy
         </Text>*/}
-        <View style={{ flexDirection: "row", alignItems: "center", marginTop: 15, paddingRight: 20 }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginTop: 15,
+            paddingRight: 20,
+          }}
+        >
           {/* Checkbox */}
           {/*<TouchableOpacity
     onPress={() => setIsChecked(!isChecked)}
@@ -267,25 +217,24 @@ export default function RegisterScreen({ navigation }) {
   </TouchableOpacity>*/}
 
           {/* Text */}
-          <Text style={{ fontSize: 13, color: "#7D8A99", flexShrink: 1 }}>
-            By continuing, you agree to our{" "}
+          <Text style={{ fontSize: 13, color: '#7D8A99', flexShrink: 1 }}>
+            By continuing, you agree to our{' '}
             <Text
-              style={{ color: "#056FD2", fontWeight: "800" }}
-              onPress={() => navigation.navigate("TermsOfService")}
+              style={{ color: '#056FD2', fontWeight: '800' }}
+              onPress={() => navigation.navigate('TermsOfService')}
             >
               Terms of Service
-            </Text>{" "}
-            and{" "}
+            </Text>{' '}
+            and{' '}
             <Text
-              style={{ color: "#056FD2", fontWeight: "800" }}
-              onPress={() => navigation.navigate("PrivacyPolicy")}
+              style={{ color: '#056FD2', fontWeight: '800' }}
+              onPress={() => navigation.navigate('PrivacyPolicy')}
             >
               Privacy Policy
-            </Text>.
+            </Text>
+            .
           </Text>
         </View>
-
-
       </TouchableOpacity>
       {errors.terms && <Text style={styles.error}>{errors.terms}</Text>}
 
@@ -293,7 +242,8 @@ export default function RegisterScreen({ navigation }) {
         //title={loading ? "Please wait..." : "Register"}
 
         title="Register"
-        onPress={handleRegister} />
+        onPress={handleRegister}
+      />
 
       <Modal transparent visible={successModal} animationType="fade">
         <View style={styles.overlay}>
@@ -312,7 +262,7 @@ export default function RegisterScreen({ navigation }) {
               style={styles.popupButton}
               onPress={() => {
                 setSuccessModal(false);
-                navigation.navigate("Bottom");
+                navigation.navigate('Bottom');
               }}
             >
               <Text style={styles.popupButtonText}>Go to Home</Text>
@@ -333,22 +283,22 @@ const styles = StyleSheet.create({
 
   header: {
     fontSize: 22,
-    fontWeight: "700",
+    fontWeight: '700',
     //color: COLORS.black,
-    textAlign: "center",
+    textAlign: 'center',
     marginBottom: 30,
   },
 
   inputBox: {
-    flexDirection: "row",
-    alignItems: "center",
-    width: "90%",
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '90%',
     height: 56,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: "#E6E6E6",
-    backgroundColor: "#FFF",
-    alignSelf: "center",
+    borderColor: '#E6E6E6',
+    backgroundColor: '#FFF',
+    alignSelf: 'center',
     paddingHorizontal: 16,
     marginBottom: 12,
   },
@@ -357,54 +307,54 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     marginLeft: 8,
-    color: "#000",
+    color: '#000',
   },
 
   error: {
     width: 330,
     color: COLORS.danger,
     fontSize: 12,
-    marginLeft: "auto",
+    marginLeft: 'auto',
     marginRight: 30,
     marginBottom: 6,
   },
 
   overlay: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.15)",
-    justifyContent: "center",
-    alignItems: "center",
-    paddingTop: "150",
+    backgroundColor: 'rgba(0,0,0,0.15)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingTop: '150',
   },
 
   popup: {
     width: 327,
-    backgroundColor: "#FFF",
+    backgroundColor: '#FFF',
     paddingVertical: 35,
     paddingHorizontal: 25,
     borderRadius: 24,
-    alignItems: "center",
+    alignItems: 'center',
   },
 
   circle: {
     width: 90,
     height: 90,
     borderRadius: 45,
-    backgroundColor: "#E8F1FF",
-    justifyContent: "center",
-    alignItems: "center",
+    backgroundColor: '#E8F1FF',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
   successTitle: {
     fontSize: 22,
-    fontWeight: "700",
+    fontWeight: '700',
     marginTop: 18,
-    color: "#000",
+    color: '#000',
   },
 
   successMsg: {
     fontSize: 14,
-    textAlign: "center",
+    textAlign: 'center',
     color: COLORS.gray,
     marginTop: 10,
     marginBottom: 22,
@@ -414,21 +364,21 @@ const styles = StyleSheet.create({
   popupButton: {
     width: 200,
     height: 48,
-    backgroundColor: "#1A73E8",
+    backgroundColor: '#1A73E8',
     borderRadius: 25,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
   },
 
   popupButtonText: {
-    color: "#FFF",
+    color: '#FFF',
     fontSize: 16,
-    fontWeight: "600",
+    fontWeight: '600',
   },
 
   termsContainer: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginVertical: 12,
     marginLeft: 35,
   },
@@ -439,4 +389,3 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 });
-
