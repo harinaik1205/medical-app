@@ -25,7 +25,7 @@ export default function EnterOTPScreenLogin({ navigation, route }) {
 
   const inputs = useRef([]);
 
-  const { handleSaveToken } = useAuth();
+  const { handleSaveToken, handleAuthState } = useAuth();
   useEffect(() => {
     const i = setInterval(() => {
       setTimer(t => (t > 0 ? t - 1 : 0));
@@ -78,9 +78,15 @@ export default function EnterOTPScreenLogin({ navigation, route }) {
       const res = await authApi.verifyOtp({ phone, otp: code });
       //const res = await api.post("/hospital/user/auth/verify-otp", {phone, otp:code});
       setLoading(false);
-      console.log(res.data.user);
-      handleSaveToken(res.data.token);
-      navigation.navigate('Register');
+      if (res.data.isOnboardingCompleted) {
+        handleAuthState(true);
+        handleSaveToken(res.data.token);
+        // navigation.navigate("Bottom")
+        return;
+      } else {
+        handleSaveToken(res.data.token);
+        navigation.navigate('Register');
+      }
 
       // setAuthState(res.data.token)
 
