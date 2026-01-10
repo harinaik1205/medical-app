@@ -15,6 +15,8 @@ import { View } from 'react-native';
 import { COLORS } from '../../../config/constants';
 import VideoCall from '../../video-call/VideoCall';
 
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+
 const HospitalTabNavigator = () => {
   const Tab = createBottomTabNavigator();
 
@@ -30,7 +32,7 @@ const HospitalTabNavigator = () => {
           borderTopWidth: 1,
           borderTopColor: '#e1e8ed',
           height: 50 + insets.bottom,
-          paddingTop: 8,
+          paddingVertical: 8,
         },
       }}
     >
@@ -44,9 +46,7 @@ const HospitalTabNavigator = () => {
             borderRightColor: COLORS.gray,
           },
           tabBarIcon: ({ focused, color, size }) => (
-            <View>
-              <FeatherIcon name="arrow-left" size={size} color={color} />
-            </View>
+            <FeatherIcon name="arrow-left" size={26} color={color} />
           ),
         }}
       />
@@ -57,7 +57,11 @@ const HospitalTabNavigator = () => {
         options={{
           tabBarLabel: 'Hospitals',
           tabBarIcon: ({ focused, color, size }) => (
-            <FontAwesomeIcon name="hospital-o" size={size} color={color} />
+            <MaterialCommunityIcons
+              name="hospital-building"
+              color={color}
+              size={26}
+            />
           ),
         }}
       />
@@ -67,7 +71,7 @@ const HospitalTabNavigator = () => {
         options={{
           tabBarLabel: 'Departments',
           tabBarIcon: ({ focused, color, size }) => (
-            <FontAwesomeIcon name="stethoscope" size={size} color={color} />
+            <FontAwesomeIcon name="stethoscope" size={26} color={color} />
           ),
         }}
       />
@@ -77,7 +81,7 @@ const HospitalTabNavigator = () => {
         options={{
           tabBarLabel: 'Doctors',
           tabBarIcon: ({ focused, color, size }) => (
-            <FontAwesomeIcon name="stethoscope" size={size} color={color} />
+            <FontAwesomeIcon name="stethoscope" size={26} color={color} />
           ),
         }}
       />
@@ -87,7 +91,7 @@ const HospitalTabNavigator = () => {
         options={{
           tabBarLabel: 'Women',
           tabBarIcon: ({ focused, color, size }) => (
-            <AntDesignIcon name="woman" size={size} color={color} />
+            <AntDesignIcon name="woman" size={26} color={color} />
           ),
         }}
       />

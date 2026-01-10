@@ -8,14 +8,7 @@ const HospitalsHomeScreen = () => {
   return (
     <SafeAreaView>
       <Text>HospitalsHomeScreen</Text>
-      <Button
-        title="Go to profile"
-        onPress={() => {
-          navigation.navigate('Bottom', {
-            screen: 'Profile',
-          });
-        }}
-      />
+
       <Button
         title="Go to video call"
         onPress={() => {
