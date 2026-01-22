@@ -3,6 +3,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React from 'react';
 
 import FeatherIcon from 'react-native-vector-icons/Feather';
+
 import useWebRtc from '../hooks/useWebRtc';
 
 const IncomingCallScreen = ({ setType, otherUserId }) => {

@@ -53,9 +53,9 @@ export default function LoginScreen({ navigation }) {
 
       navigation.navigate('OTP', { phone: value });
     } catch (err) {
-      console.log(err.response.data);
+      console.log(err.message);
       setLoading(false);
-      setError(err.response.data.message || 'Something went wrong');
+      setError(err.response?.data?.message || 'Something went wrong');
     }
   };
 

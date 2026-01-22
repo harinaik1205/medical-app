@@ -7,9 +7,10 @@ const IconContainer = ({ backgroundColor, onPress, Icon, style }) => {
       onPress={onPress}
       style={{
         ...style,
-        backgroundColor: backgroundColor ? backgroundColor : 'transparent',
-        borderRadius: 30,
-        height: 60,
+        backgroundColor: '#777AF3',
+        borderRadius: 10,
+        height: 40,
+        width: 40,
         aspectRatio: 1,
         justifyContent: 'center',
         alignItems: 'center',

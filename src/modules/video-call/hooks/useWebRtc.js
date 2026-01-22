@@ -7,8 +7,9 @@ import {
   RTCSessionDescription,
 } from 'react-native-webrtc';
 import { useEffect, useRef, useState } from 'react';
+import InCallManager from 'react-native-incall-manager';
 
-const useWebRtc = (callerId, otherUserId, setType) => {
+const useWebRtc = (otherUserId, setType) => {
   //stream of local user - means ours
   const [localStream, setLocalStream] = useState(null);
 
@@ -17,6 +18,10 @@ const useWebRtc = (callerId, otherUserId, setType) => {
 
   const [localMicOn, setLocalMicOn] = useState(true);
   const [localWebcamOn, setLocalWebcamOn] = useState(true);
+
+  const [callerId] = useState(
+    Math.floor(100000 + Math.random() * 900000).toString(),
+  );
 
   //This establishes your websocket connection
   const socket = SocketIOClient('http://192.168.52.9:3500', {
@@ -142,14 +147,21 @@ const useWebRtc = (callerId, otherUserId, setType) => {
       }
     };
 
-    return (
-      () => {
-        socket.off('newCall');
-        socket.off('callAnswered');
-        socket.off('ICEcandidate');
-      },
-      []
-    );
+    return () => {
+      socket.off('newCall');
+      socket.off('callAnswered');
+      socket.off('ICEcandidate');
+    };
+  }, []);
+
+  useEffect(() => {
+    InCallManager.start();
+    InCallManager.setKeepScreenOn(true);
+    InCallManager.setForceSpeakerphoneOn(true);
+
+    return () => {
+      InCallManager.stop();
+    };
   }, []);
 
   async function processCall() {
