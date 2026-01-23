@@ -47,15 +47,18 @@ export default function LoginScreen({ navigation }) {
 
     try {
       setLoading(true);
-      const res = await authApi.sendOtp({ phone: value });
-      setLoading(false);
-      console.log(res.data);
+      const payload =
+        activeTab === 'phone' ? { phone: value } : { email: value };
 
-      navigation.navigate('OTP', { phone: value });
-    } catch (err) {
-      console.log(err.message);
+      await authApi.sendOtp(payload);
+
       setLoading(false);
-      setError(err.response?.data?.message || 'Something went wrong');
+
+      navigation.navigate('OTP', { value, type: activeTab });
+    } catch (err) {
+      console.log('send otp error', err.response);
+      setLoading(false);
+      setError(err?.response?.data?.message || 'Something went wrong');
     }
   };
 
