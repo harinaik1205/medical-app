@@ -72,7 +72,7 @@ const HospitalsHomeScreen = () => {
   useEffect(() => {
     fetchCategories(1);
     fetchNearbyHospitals(1);
-  }, [hospitalMode]);
+  }, []);
 
   const fetchCategories = async page => {
     try {
