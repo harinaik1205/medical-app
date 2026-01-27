@@ -18,7 +18,6 @@ export default function LoginScreen({ navigation }) {
   const [value, setValue] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-
   const [showCodes, setShowCodes] = useState(false);
   const [countryCode, setCountryCode] = useState('+91');
 
@@ -134,7 +133,6 @@ export default function LoginScreen({ navigation }) {
               )}
             </View>
           )}
-
           {activeTab === 'email' && (
             <Ionicons
               name="mail-outline"
