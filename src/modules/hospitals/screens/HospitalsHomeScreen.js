@@ -94,15 +94,17 @@ const HospitalsHomeScreen = () => {
     try {
       setLoadingHospitals(true);
       const { latitude, longitude } = await getUserLocation();
+      console.log(latitude, longitude);
       const res = await hospitalApi.getNearbyHospitals({
         mode: hospitalMode,
-        latitude,
-        longitude,
+        latitude: 17.385,
+        longitude: 78.4867,
         page,
         limit: hosLimit,
       });
 
       const list = res?.data?.data || [];
+      console.log(list);
       setNearbyHospitals(prev => (page === 1 ? list : [...prev, ...list]));
       setHosPage(page);
       if (list.length < hosLimit) {
@@ -125,7 +127,7 @@ const HospitalsHomeScreen = () => {
 
   const goInstantMode = () => {
     dispatch(setConsultationMode('instant'));
-    navigation.navigate('DoctorsList');
+    navigation.navigate('PatientDetails');
   };
 
   const goToDepartments = () => {
