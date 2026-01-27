@@ -364,7 +364,7 @@ const HospitalsHomeScreen = () => {
     </SafeAreaView>
   );
 };
- 
+
 export default HospitalsHomeScreen;
 
 const styles = StyleSheet.create({
