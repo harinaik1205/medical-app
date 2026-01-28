@@ -9,6 +9,7 @@ import DoctorSearchBar from '../components/DoctScreen-SearchBar';
 import DoctFilterButton from '../components/DoctScreen-FilterButton';
 import DoctModalButton from '../components/DoctScreen-FilterModal';
 import DoctList from '../components/DoctScreen-DoctorList';
+import { SafeAreaView } from 'react-native-safe-area-context';
 const DoctorsScreen = () => {
   const [search, setSearch] = useState('');
   const [selectedFilter, setSelectedFilter] = useState('All');
@@ -171,7 +172,7 @@ const DoctorsScreen = () => {
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       {/* 🔍 Search Bar */}
       <DoctorSearchBar search={search} setSearch={setSearch} />
 
@@ -192,7 +193,7 @@ const DoctorsScreen = () => {
         getFilteredDoctors={getFilteredDoctors}
         search={search}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 

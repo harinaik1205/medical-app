@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  Modal,
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-} from 'react-native';
+import { Modal, View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { Picker } from '@react-native-picker/picker';
 import Slider from '@react-native-community/slider';
@@ -44,7 +38,6 @@ const DoctModalButton = ({
       visible={showFilter}
       animationType="slide"
       transparent
-      
       onRequestClose={() => setShowFilter(false)}
     >
       <View style={styles.modalOverlay}>
@@ -87,7 +80,11 @@ const DoctModalButton = ({
           <Text style={styles.sectionTitle}>Department</Text>
 
           <View style={styles.dropdown}>
-            <Picker selectedValue={department} onValueChange={setDepartment}>
+            <Picker
+              selectedValue={department}
+              onValueChange={setDepartment}
+              mode="dropdown"
+            >
               <Picker.Item label="All" value="All" />
               {specializations
                 .filter(s => s !== 'All')
@@ -119,9 +116,7 @@ const DoctModalButton = ({
               <TouchableOpacity
                 key={fee}
                 style={[styles.chip, feeRange === fee && styles.activeChip]}
-                onPress={() =>
-                  setFeeRange(prev => (prev === fee ? null : fee))
-                }
+                onPress={() => setFeeRange(prev => (prev === fee ? null : fee))}
               >
                 <Text style={{ color: feeRange === fee ? '#fff' : '#000' }}>
                   ₹{fee}
@@ -198,15 +193,14 @@ export default DoctModalButton;
 const styles = StyleSheet.create({
   /* ---------- MODAL BACKDROP ---------- */
   modalOverlay: {
-  position: 'absolute',
-  top: 0,
-  bottom: 0,
-  left: 0,
-  right: 0,
-  backgroundColor: 'rgba(0,0,0,0.45)',
-  justifyContent: 'flex-end',
-},
-
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: 'rgba(0,0,0,0.45)',
+    justifyContent: 'flex-end',
+  },
 
   /* ---------- MODAL CONTAINER ---------- */
   filterModal: {
