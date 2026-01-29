@@ -1,8 +1,16 @@
 import { React, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ImageBackground, Linking } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ImageBackground,
+  Linking,
+} from 'react-native';
 import { scale, verticalScale } from '../../../utils/styling';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import { useNavigation } from '@react-navigation/native';
 const Hospitainfo = ({ hospital }) => {
   const [show1, setShow1] = useState(false);
   const [show2, setShow2] = useState(false);
@@ -10,13 +18,20 @@ const Hospitainfo = ({ hospital }) => {
   const visibleCategories = categories.slice(0, 3);
   const remainingCount = categories.length - visibleCategories.length;
   const PHONE_NUMBER = '9876543210';
+  const navigation = useNavigation();
   const handleCallPress = () => {
     Linking.openURL(`tel:${PHONE_NUMBER}`);
   };
   return (
     <View>
-      <ImageBackground source={{ uri: hospital.imageUrl }} style={styles.Imagebg}>
-        <TouchableOpacity style={styles.backbtn} onPress={() => navigation.goBack()}>
+      <ImageBackground
+        source={{ uri: hospital.imageUrl }}
+        style={styles.Imagebg}
+      >
+        <TouchableOpacity
+          style={styles.backbtn}
+          onPress={() => navigation.goBack()}
+        >
           <AntDesign name="left" size={scale(26)} color="#000" />
         </TouchableOpacity>
       </ImageBackground>
@@ -26,7 +41,10 @@ const Hospitainfo = ({ hospital }) => {
           <Text style={styles.sub}>Patients</Text>
         </View>
         <View style={styles.d1}>
-          <Text style={styles.count}> {hospital?.stats.experienceYears || 0}+</Text>
+          <Text style={styles.count}>
+            {' '}
+            {hospital?.stats.experienceYears || 0}+
+          </Text>
           <Text style={styles.sub}>Exp.years</Text>
         </View>
         <View style={styles.d1}>
@@ -46,11 +64,18 @@ const Hospitainfo = ({ hospital }) => {
                 color="#364153"
               />
             </TouchableOpacity>
-
           </View>
           <View style={styles.distance}>
-            <Ionicons name="location-outline" size={scale(19)} color="#364153" />
-            <Text style={styles.location}> {hospital?.location.area}, {hospital?.location.city}, {hospital?.location.pincode} </Text>
+            <Ionicons
+              name="location-outline"
+              size={scale(19)}
+              color="#364153"
+            />
+            <Text style={styles.location}>
+              {' '}
+              {hospital?.location.area}, {hospital?.location.city},{' '}
+              {hospital?.location.pincode}{' '}
+            </Text>
             <Text style={styles.km}>{hospital?.distanceKm} km </Text>
           </View>
           <Text
@@ -74,18 +99,19 @@ const Hospitainfo = ({ hospital }) => {
             )}
           </View>
 
-
           <Text style={styles.Hname}>About Hospital</Text>
-          <Text numberOfLines={show2 ? undefined : 2}
+          <Text
+            numberOfLines={show2 ? undefined : 2}
             onPress={() => setShow2(!show2)}
-            style={styles.para}>
-            {hospital?.about || "no data"}
+            style={styles.para}
+          >
+            {hospital?.about || 'no data'}
           </Text>
         </View>
       </View>
     </View>
   );
-}
+};
 
 export default Hospitainfo;
 const styles = StyleSheet.create({
@@ -93,12 +119,12 @@ const styles = StyleSheet.create({
     width: '100%',
     height: verticalScale(280),
     // objectFit: 'contain',
-    resizeMode: "cover"
+    resizeMode: 'cover',
   },
   backbtn: {
     justifyContent: 'flex-start',
     marginLeft: 30,
-    marginTop: 40
+    marginTop: 40,
   },
   details: {
     marginTop: verticalScale(-30),
@@ -137,7 +163,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-
   },
   Hname: {
     fontSize: scale(20),
@@ -198,4 +223,4 @@ const styles = StyleSheet.create({
     backgroundColor: '#E5E7EB',
     color: '#4A5565',
   },
-})
+});
