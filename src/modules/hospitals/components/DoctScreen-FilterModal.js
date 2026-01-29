@@ -209,8 +209,8 @@ const styles = StyleSheet.create({
     borderTopRightRadius: scale(20),
     paddingHorizontal: scale(16),
     paddingTop: verticalScale(16),
-    paddingBottom: verticalScale(20),
-    maxHeight: '90%',
+    paddingBottom: verticalScale(25),
+    maxHeight: '95%',
   },
 
   /* ---------- HEADER ---------- */
@@ -252,6 +252,7 @@ const styles = StyleSheet.create({
     borderRadius: scale(8),
     overflow: 'hidden',
     backgroundColor: COLORS.white,
+    marginBottom: verticalScale(10),
   },
 
   /* ---------- EXPERIENCE RANGE ---------- */

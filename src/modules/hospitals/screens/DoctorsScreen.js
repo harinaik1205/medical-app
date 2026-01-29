@@ -172,28 +172,28 @@ const DoctorsScreen = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      {/* 🔍 Search Bar */}
+    <View style={styles.container}>
+      {/*Search Bar */}
       <DoctorSearchBar search={search} setSearch={setSearch} />
 
-      {/*  Filter Bar */}
+      {/* Filter Bar */}
       <DoctFilterButton
         specializations={specializations}
         selectedFilter={selectedFilter}
         setSelectedFilter={setSelectedFilter}
         setShowFilter={setShowFilter}
       />
-      {/* ---------- FILTER MODAL ---------- */}
+      {/* FILTER MODAL */}
 
       <DoctModalButton {...allModalProps} />
 
-      {/* 🧑‍⚕️ Doctor Card */}
+      {/* Doctor Card */}
       <DoctList
         loading={loading}
         getFilteredDoctors={getFilteredDoctors}
         search={search}
       />
-    </SafeAreaView>
+    </View>
   );
 };
 
