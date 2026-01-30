@@ -10,11 +10,12 @@ import {
 import { useNavigation } from '@react-navigation/native';
 import { useHospital } from '../hooks/useHospital';
 import { useHospitalDoctors } from '../hooks/useHospitalDoctors';
+import AntDesign from 'react-native-vector-icons/AntDesign';
 import HospitalDoctorCard from '../components/HospitalDoctorCard';
 import HospitalDoctorList from '../components/HospitalDoctorList';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { scale, verticalScale } from '../../../utils/styling';
-import Hospitainfo from '../components/Hospitainfo';
+import HospitalInfo from '../components/HospitalInfo';
 import HospitalContactInfo from '../components/HospitalContactInfo';
 
 const HospitalDetails = ({ hId }) => {
@@ -22,7 +23,7 @@ const HospitalDetails = ({ hId }) => {
 
   const navigation = useNavigation();
   const { hospital, loading, error } = useHospital(HOSPITAL_ID);
-  console.log('hospitals', hospital);
+
   const { doctors } = useHospitalDoctors(HOSPITAL_ID);
 
   if (loading) {
@@ -42,9 +43,16 @@ const HospitalDetails = ({ hId }) => {
   }
 
   return (
-    <View style={styles.container}>
-      <ScrollView>
-        <Hospitainfo hospital={hospital} />
+    <SafeAreaView style={styles.container}>
+      <View style={styles.screenHeader}>
+        <TouchableOpacity onPress={() => navigation.goBack()}>
+          <AntDesign name="left" size={scale(24)} color="#000" />
+        </TouchableOpacity>
+        <Text style={styles.screenHeaderText}>Hospital Info</Text>
+        <View style={{ width: scale(26) }}></View>
+      </View>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <HospitalInfo hospital={hospital} />
         <HospitalDoctorList doctor={doctors.data} hospitalId={HOSPITAL_ID} />
         <HospitalContactInfo hospital={hospital} />
       </ScrollView>
@@ -58,7 +66,7 @@ const HospitalDetails = ({ hId }) => {
       >
         <Text style={styles.book}>Book Appointment</Text>
       </TouchableOpacity>
-    </View>
+    </SafeAreaView>
   );
 };
 
@@ -67,7 +75,26 @@ export default HospitalDetails;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    // paddingHorizontal: scale(10),
+    backgroundColor: '#fff',
+  },
+  screenHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: scale(10),
+    paddingTop: verticalScale(10),
+    paddingBottom: verticalScale(10),
+  },
+  screenHeaderText: {
+    flex: 1,
+    textAlign: 'center',
+    fontSize: scale(22),
+    fontWeight: '600',
+  },
+  backbtn: {
+    justifyContent: 'flex-start',
+    left: 30,
+    top: 40,
+    position: 'fixed',
   },
   book: {
     color: '#fff',
