@@ -17,7 +17,7 @@ const HospitalInfo = ({ hospital }) => {
   const visibleCategories = categories.slice(0, 3);
   const remainingCount = categories.length - visibleCategories.length;
   const PHONE_NUMBER = '9876543210';
-  const navigation = useNavigation();
+
   const handleCallPress = () => {
     Linking.openURL(`tel:${PHONE_NUMBER}`);
   };

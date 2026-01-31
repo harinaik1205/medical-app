@@ -1,27 +1,22 @@
+import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
-import { View, Text } from 'react-native';
-import { useDispatch, useSelector } from "react-redux";
-import { useNavigation } from "@react-navigation/native";
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { setCategory } from "../redux/slices/BookingSlice";
-
-
-
-const DoctorsList = () => {
-
-   const navigation = useNavigation();
-    const dispatch = useDispatch();
-  
-    const mode = useSelector(
-      (state) => state.hospital.consultation
-    );
-    console.log(mode)
+const WomenScreen = () => {
   return (
-    <SafeAreaView>
-      <Text >Doctors List</Text>
+    <SafeAreaView
+      style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}
+    >
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#009925' }}>
+        Doctors
+      </Text>
+      <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#009925' }}>
+        Work in Progress....
+      </Text>
     </SafeAreaView>
   );
-}
+};
 
-export default DoctorsList;
+export default WomenScreen;
+
+const styles = StyleSheet.create({});

@@ -18,8 +18,10 @@ import { scale, verticalScale } from '../../../utils/styling';
 import HospitalInfo from '../components/HospitalInfo';
 import HospitalContactInfo from '../components/HospitalContactInfo';
 
-const HospitalDetails = ({ hId }) => {
-  const HOSPITAL_ID = hId || 1;
+const HospitalDetails = ({ route }) => {
+  console.log(route.params);
+  const HOSPITAL_ID = route?.params.id || 1;
+  console.log(HOSPITAL_ID);
 
   const navigation = useNavigation();
   const { hospital, loading, error } = useHospital(HOSPITAL_ID);

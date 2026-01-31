@@ -27,9 +27,6 @@ import CategoryCard from '../components/CategoryCard';
 import HospitalCardmain from '../components/HospitalCardmain';
 import SOSButton from '../../../components/SosButton';
 
-
-
-
 const HospitalsHomeScreen = () => {
   const navigation = useNavigation();
   const tabBarHeight = useBottomTabBarHeight();
@@ -99,7 +96,7 @@ const HospitalsHomeScreen = () => {
       const { latitude, longitude } = await getUserLocation();
       console.log(latitude, longitude);
       const res = await hospitalApi.getNearbyHospitals({
-        mode: hospitalMode,
+        mode: 'BOTH',
         latitude: 17.385,
         longitude: 78.4867,
         page,
@@ -114,7 +111,7 @@ const HospitalsHomeScreen = () => {
         // setHasMoreHospitals(false);
       }
     } catch (err) {
-      console.log('Nearby hospitals error', err);
+      console.log('Nearby hospitals error', err.response || err);
     }
   };
 
@@ -255,6 +252,7 @@ const HospitalsHomeScreen = () => {
               <CategoryCard
                 title={item.name}
                 imageUrl={{ uri: item.imageUrl }}
+                onPress={() => navigation.navigate('DoctorsList')}
               />
             </View>
           ))}

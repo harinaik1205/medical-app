@@ -1,20 +1,22 @@
 import React from 'react';
 import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
 
-import {scale, verticalScale} from "../../../utils/styling"
+import { scale, verticalScale } from '../../../utils/styling';
 
-const CategoryCard = ({imageUrl, title}) => {
+const CategoryCard = ({ imageUrl, title, onPress }) => {
   return (
-    <TouchableOpacity>
-    <View style={styles.container}>
-      <View style={styles.imgbg}>
-      <Image  style={styles.Image} source = {imageUrl} resizeMode='contain'/>
-    </View>
-      <Text numberOfLines={1} style={styles.title}>{title}</Text>
-    </View>
+    <TouchableOpacity onPress={onPress}>
+      <View style={styles.container}>
+        <View style={styles.imgbg}>
+          <Image style={styles.Image} source={imageUrl} resizeMode="contain" />
+        </View>
+        <Text numberOfLines={1} style={styles.title}>
+          {title}
+        </Text>
+      </View>
     </TouchableOpacity>
   );
-}
+};
 
 export default CategoryCard;
 const styles = StyleSheet.create({
@@ -45,4 +47,3 @@ const styles = StyleSheet.create({
     marginTop: verticalScale(6),
   },
 });
-

@@ -74,6 +74,7 @@ export default function FindDoctorsScreen() {
 
   // 🔹 Navigation handler (ADDED)
   const handleNavigation = () => {
+    console.log(mode);
     if (mode === 'online') {
       navigation.navigate('DoctorsList');
     } else if (mode === 'offline') {
