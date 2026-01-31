@@ -11,7 +11,6 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { authApi } from '../api/authApi';
 import { scale, verticalScale } from '../utils/styling';
-import api from '../api/client';
 import useAuth from '../hooks/useAuth';
 
 const OTP_LENGTH = 6;
@@ -85,11 +84,13 @@ export default function EnterOTPScreenLogin({ navigation, route }) {
       const res = await authApi.verifyOtp(payload);
       //const res = await api.post("/hospital/user/auth/verify-otp", {phone, otp:code});
       setLoading(false);
-      if (res.data.isOnboardingCompleted) {
+      const completed =
+        res?.data?.isOnboardingCompleted === true ||
+        res?.data?.isOnboardingCompleted === 'true';
+
+      if (completed) {
         handleAuthState(true);
         handleSaveToken(res.data.token);
-        // navigation.navigate("Bottom")
-        return;
       } else {
         handleSaveToken(res.data.token);
         navigation.navigate('Register');
@@ -119,10 +120,9 @@ export default function EnterOTPScreenLogin({ navigation, route }) {
 
         <Text style={styles.title}>Verify OTP</Text>
 
-        {/* OTP SENT + CHANGE NUMBER */}
         <View style={styles.subRow}>
           <Text style={styles.subText}>
-            OTP sent to {type === 'phone' ? `+91 ${value}` : value}
+            OTP sent to {type === 'phone' ? ` ${value}` : value}
           </Text>
 
           <TouchableOpacity onPress={() => navigation.replace('Login')}>

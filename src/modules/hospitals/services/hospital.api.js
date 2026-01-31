@@ -22,10 +22,4 @@ export const hospitalApi = {
       params,
     });
   },
-
-  // getNearbyHospitals: params => {
-  //   return api.get('/hospital/user/hospitals/nearby/filter', {
-  //     params,
-  //   });
-  // },
 };
