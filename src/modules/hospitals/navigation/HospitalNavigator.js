@@ -1,11 +1,14 @@
+/* eslint-disable no-unused-vars */
+/* eslint-disable react/no-unstable-nested-components */
+
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import DepartmentsScreen from '../screens/DepartmentsScreen';
 import DoctorsScreen from '../screens/DoctorsScreen';
-import HospitalsHomeScreen from '../screens/HospitalsHomeScreen';
+// import HospitalsHomeScreen from '../screens/HospitalsHomeScreen';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HospitalsScreen from '../screens/HospitalsScreen';
 import MainHomeScreen from '../../../screens/MainHomeScreen';
-import { verticalScale } from '../../../utils/styling';
+
 import WomenScreen from '../screens/WomenScreen';
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
@@ -26,6 +29,8 @@ import BookingDetails from '../screens/BookingDetails';
 import DoctorDetails from '../screens/DoctorDetails';
 import SearchScreen from '../screens/SearchScreen';
 import PatientDetails from '../screens/PatientDetails';
+import HospitalsHomeScreen from '../screens/HospitalsHomeScreen';
+import { verticalScale } from '../../../utils/styling';
 
 const HospitalTabNavigator = () => {
   const Tab = createBottomTabNavigator();
@@ -39,7 +44,7 @@ const HospitalTabNavigator = () => {
         headerShown: false,
         tabBarStyle: {
           backgroundColor: '#fff',
-          borderTopWidth: 0,
+          borderTopWidth: 1,
           borderTopColor: '#e1e8ed',
           // height: 50 + insets.bottom,
           // paddingTop: verticalScale(8),
@@ -71,7 +76,7 @@ const HospitalTabNavigator = () => {
       />
 
       <Tab.Screen
-        name="HospitalsHomeScreeen"
+        name="HospitalsHomeScreen"
         component={HospitalsHomeScreen}
         options={{
           tabBarLabel: 'Hospitals',
@@ -124,7 +129,6 @@ const HospitalStackNavigator = () => {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
-       
       }}
     >
       <Stack.Screen name="HospitalsTab" component={HospitalTabNavigator} />
