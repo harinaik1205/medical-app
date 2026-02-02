@@ -1,15 +1,23 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  StyleSheet,
+} from 'react-native';
 import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
 import CategoryCard from './CategoryCard';
 import { scale, verticalScale } from '../../../utils/styling';
 import { COLORS, SIZES, FONT } from '../../../config/constants';
+import { useNavigation } from '@react-navigation/native';
 
 const DepartmentsSection = ({
   categories = [],
   onViewAll,
   loading = false,
 }) => {
+  const navigation = useNavigation();
   return (
     <>
       <View style={styles.header}>
@@ -20,7 +28,6 @@ const DepartmentsSection = ({
       </View>
       {loading ? (
         <SkeletonPlaceholder>
-
           {/* Category skeletons */}
           <View style={styles.skeletonRow}>
             {[1, 2, 3, 4].map(i => (
@@ -32,19 +39,21 @@ const DepartmentsSection = ({
           </View>
         </SkeletonPlaceholder>
       ) : (
-
-
         <ScrollView horizontal showsHorizontalScrollIndicator={false}>
           {categories.map(item => (
             <View key={item.id} style={{ marginHorizontal: 5 }}>
               <CategoryCard
                 title={item.name}
                 imageUrl={{ uri: item.imageUrl }}
+                onPress={() =>
+                  navigation.navigate('DoctorsList', {
+                    category: item,
+                  })
+                }
               />
             </View>
           ))}
         </ScrollView>
-
       )}
     </>
   );
