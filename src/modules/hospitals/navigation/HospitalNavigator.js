@@ -124,6 +124,7 @@ const HospitalStackNavigator = () => {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
+       
       }}
     >
       <Stack.Screen name="HospitalsTab" component={HospitalTabNavigator} />
