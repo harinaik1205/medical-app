@@ -1,4 +1,6 @@
-<<<<<<< HEAD
+/* eslint-disable react/self-closing-comp */
+/* eslint-disable react-native/no-inline-styles */
+/* eslint-disable no-unused-vars */
 import {
   StyleSheet,
   Text,
@@ -8,16 +10,10 @@ import {
   ActivityIndicator,
   Alert,
 } from 'react-native';
-=======
-/* eslint-disable react/self-closing-comp */
-/* eslint-disable react-native/no-inline-styles */
-/* eslint-disable no-unused-vars */
-import { StyleSheet, Text, View, TouchableOpacity, ScrollView, ActivityIndicator } from 'react-native';
->>>>>>> 33d8b779a7ce9ebb36c3ff327aed2d15634db731
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import AntDesign from 'react-native-vector-icons/AntDesign';
-import Octicons from 'react-native-vector-icons/Octicons';
+
 import { scale, verticalScale } from '../../../utils/styling';
 import api from '../../../api/client';
 import DoctorsHospitalDetails from '../components/DoctorsHospitalDetails';
