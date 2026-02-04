@@ -1,4 +1,5 @@
 /* eslint-disable no-unused-vars */
+import { useNavigation } from '@react-navigation/native';
 import React, { useEffect, useState } from 'react';
 import {
   View,
@@ -12,7 +13,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { scale, verticalScale } from '../../../utils/styling';
 import { useSelector } from 'react-redux';
-import axios from 'axios';
 
 import Header from '../components/Header';
 import SectionHeader from '../components/SectionHeader';
@@ -20,7 +20,6 @@ import BookingDoctorCard from '../components/BookingDoctorCard';
 import DetailRow from '../components/DetailRow';
 import PaymentRow from '../components/PaymentRow';
 import api from '../../../api/client';
-import { useNavigation } from '@react-navigation/native';
 
 const BookingDetails = () => {
   const bookingId = useSelector(state => state.hospital.consultation.bookingId);
