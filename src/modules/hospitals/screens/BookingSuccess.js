@@ -1,48 +1,72 @@
-import React from 'react';
+/* eslint-disable no-unused-vars */
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
   StyleSheet,
-  Dimensions,
   TouchableOpacity,
   Image,
-  PixelRatio,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Feather from 'react-native-vector-icons/Feather';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import { useNavigation } from '@react-navigation/native';
+import { scale, verticalScale } from '../../../utils/styling';
+import api from '../../../api/client';
+import { COLORS } from '../../../config/constants';
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
-
-const [shortDimension, longDimension] =
-  SCREEN_WIDTH < SCREEN_HEIGHT
-    ? [SCREEN_WIDTH, SCREEN_HEIGHT]
-    : [SCREEN_HEIGHT, SCREEN_WIDTH];
-
-const guidelineBaseWidth = 375;
-const guidelineBaseHeight = 812;
-
-export const scale = size =>
-  Math.round(
-    PixelRatio.roundToNearestPixel(
-      (shortDimension / guidelineBaseWidth) * size,
-    ),
-  );
-
-export const verticalScale = size =>
-  Math.round(
-    PixelRatio.roundToNearestPixel(
-      (longDimension / guidelineBaseHeight) * size,
-    ),
-  );
-
-const BookingSuccessScreen = () => {
+const BookingSuccess = ({ route }) => {
   const navigation = useNavigation();
+  const bookingId = route?.params?.bookingId || 13;
+
+  const [successData, setSuccessData] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (bookingId) {
+      fetchSuccessDetails();
+    }
+  }, [bookingId]);
+
+  const fetchSuccessDetails = async () => {
+    try {
+      setLoading(true);
+      setError('');
+
+      const response = await api.get(`/appointments/${bookingId}/success`);
+
+      setSuccessData(response.data);
+    } catch (err) {
+      setError('Unable to fetch booking success details');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <ActivityIndicator size="large" color="#056FD2" />
+      </SafeAreaView>
+    );
+  }
+
+  if (error) {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <Text style={styles.errorText}>{error}</Text>
+      </SafeAreaView>
+    );
+  }
+
+  if (!successData) return null;
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
+        {/* TOP BLUE */}
         <View style={styles.topBlue}>
           <View style={styles.badgeOuter}>
             <View style={styles.badgeMid}>
@@ -53,56 +77,70 @@ const BookingSuccessScreen = () => {
           </View>
 
           <Text style={styles.successText}>Payment Successful</Text>
-          <Text style={styles.subText}>112.00 has paid to Pace Hospital</Text>
+
+          <Text style={styles.subText}>
+            ₹{successData.payment?.amountPaid}.00 has paid to{' '}
+            {successData.payment?.hospital}
+          </Text>
         </View>
 
+        {/* CONTENT */}
         <View style={styles.content}>
+          {/* DOCTOR CARD */}
           <View style={styles.doctorCard}>
             <View style={styles.row}>
               <Image
-                source={require('../../../../assets/Doctor.jpg')}
+                source={{ uri: successData.doctor?.image }}
                 style={styles.doctorImg}
               />
 
               <View style={styles.infoBox}>
                 <Text numberOfLines={1} style={styles.docName}>
-                  Dr. John Wick
+                  {successData.doctor?.name}
                 </Text>
 
                 <Text numberOfLines={1} style={styles.docSub}>
-                  Gynacologist <Text style={styles.green}>| 7 Years</Text>
+                  {successData.doctor?.specialization}
+                  <Text style={styles.green}>
+                    {' | '} {successData.doctor?.experience} Years
+                  </Text>
                 </Text>
 
                 <View style={styles.ratingRow}>
-                  <Text style={styles.star}>⭐</Text>
-                  <Text style={styles.star}>⭐</Text>
-                  <Text style={styles.star}>⭐</Text>
-                  <Text style={styles.star}>⭐</Text>
-                  <Text style={styles.star}>⭐</Text>
-                  <Text style={styles.rating}> 4.5</Text>
-                  <Text style={styles.review}> (121 reviews)</Text>
+                  <Text style={styles.star}>⭐⭐⭐⭐⭐</Text>
+                  <Text style={styles.rating}>
+                    {successData.doctor?.rating}
+                  </Text>
+                  <Text style={styles.review}>
+                    ({successData.doctor?.reviews} reviews)
+                  </Text>
                 </View>
               </View>
             </View>
 
-            {/* DATE TIME */}
             <View style={styles.dateTimeBox}>
-              <View style={styles.dateItem}>
-                <Feather name="calendar" size={scale(18)} color="#056FD2" />
-                <Text style={styles.dateText}> Wed, 06 Jan</Text>
+              <View style={styles.dateTimeItem}>
+                <Feather name="calendar" size={scale(16)} color="#056FD2" />
+                <Text style={styles.dateTimeText}>
+                  {successData.appointment?.date}
+                </Text>
               </View>
 
-              <View style={styles.dateItem}>
-                <Feather name="clock" size={scale(18)} color="#056FD2" />
-                <Text style={styles.dateText}> 12:30 PM</Text>
+              <View style={styles.dateTimeItem}>
+                <Feather name="clock" size={scale(16)} color="#056FD2" />
+                <Text style={styles.dateTimeText}>
+                  {successData.appointment?.time}
+                </Text>
               </View>
             </View>
           </View>
 
+          {/* MAP */}
           <View style={styles.mapPreview}>
             <Text style={styles.mapText}>Map Preview</Text>
           </View>
 
+          {/* DONE */}
           <TouchableOpacity
             style={styles.doneBtn}
             onPress={() =>
@@ -119,18 +157,11 @@ const BookingSuccessScreen = () => {
   );
 };
 
-export default BookingSuccessScreen;
+export default BookingSuccess;
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
-
-  container: {
-    flex: 1,
-    backgroundColor: '#FFFFFF',
-  },
+  safeArea: { flex: 1, backgroundColor: '#fff' },
+  container: { flex: 1 },
 
   topBlue: {
     height: verticalScale(260),
@@ -146,7 +177,6 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.25)',
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: verticalScale(14),
   },
 
   badgeMid: {
@@ -162,27 +192,25 @@ const styles = StyleSheet.create({
     width: scale(56),
     height: scale(56),
     borderRadius: scale(28),
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#fff',
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   successText: {
-    color: '#FFFFFF',
+    color: '#fff',
     fontSize: scale(20),
     fontWeight: '600',
+    marginTop: 10,
   },
 
   subText: {
     color: '#EAF3FF',
     fontSize: scale(13),
-    marginTop: verticalScale(6),
+    marginTop: 6,
   },
 
-  content: {
-    flex: 1,
-    padding: scale(16),
-  },
+  content: { padding: scale(16) },
 
   doctorCard: {
     backgroundColor: '#F3F9FF',
@@ -192,10 +220,7 @@ const styles = StyleSheet.create({
     padding: scale(12),
   },
 
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
+  row: { flexDirection: 'row' },
 
   doctorImg: {
     width: scale(87),
@@ -204,27 +229,18 @@ const styles = StyleSheet.create({
   },
 
   infoBox: {
-    marginLeft: scale(12),
-    width: scale(236),
-    justifyContent: 'center',
+    marginLeft: 12,
+    flex: 1,
   },
 
   docName: {
-    width: scale(133),
-    height: verticalScale(24),
     fontSize: scale(16),
     fontWeight: '700',
-    color: '#000',
   },
-
   docSub: {
-    width: scale(163),
-    height: verticalScale(19),
     fontSize: scale(13),
     color: '#666',
-    marginTop: verticalScale(2),
   },
-
   green: {
     color: '#1DB954',
     fontWeight: '600',
@@ -233,64 +249,53 @@ const styles = StyleSheet.create({
   ratingRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    width: scale(236),
-    height: verticalScale(16),
-    marginTop: verticalScale(4),
+    marginTop: 4,
   },
-
-  star: {
-    fontSize: scale(12),
-  },
-
-  rating: {
-    fontWeight: '700',
-    fontSize: scale(12),
-    color: '#000',
-  },
-
+  star: { fontSize: scale(12) },
+  rating: { fontSize: scale(12), fontWeight: '700' },
   review: {
     fontSize: scale(12),
     color: '#777',
   },
 
   dateTimeBox: {
-    marginTop: verticalScale(12),
-    borderWidth: 1,
-    borderColor: '#7FB5FF',
-    borderRadius: scale(14),
-    paddingVertical: verticalScale(12),
-    paddingHorizontal: scale(14),
     flexDirection: 'row',
     justifyContent: 'space-between',
+    marginTop: 20,
   },
 
-  dateItem: {
+  dateTimeItem: {
+    width: '48%',
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#7FB5FF',
+    backgroundColor: '#EAF3FF',
   },
 
-  dateText: {
+  dateTimeText: {
     fontSize: scale(14),
     fontWeight: '600',
+    marginLeft: 11,
     color: '#000',
   },
 
-  /* 🔧 MAP CLOSE TO CARD */
   mapPreview: {
-    width: '100%',
     height: verticalScale(170),
-    borderRadius: scale(14),
+    marginTop: 12,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: '#D0D0D0',
-    backgroundColor: '#F5F5F5',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: verticalScale(10),
   },
 
   mapText: {
     color: '#888',
-    fontSize: scale(14),
   },
 
   doneBtn: {
@@ -299,12 +304,17 @@ const styles = StyleSheet.create({
     borderRadius: scale(24),
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: verticalScale(14),
+    marginTop: 22,
   },
 
   doneText: {
-    color: '#FFFFFF',
+    color: '#fff',
     fontSize: scale(16),
     fontWeight: '600',
+  },
+  errorText: {
+    textAlign: 'center',
+    color: 'red',
+    marginTop: 20,
   },
 });
