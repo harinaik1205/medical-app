@@ -46,8 +46,8 @@ const PAYMENT_MODES = [
   },
 ];
 
-const PaymentScreen = ({ navigation }) => {
-  const totalAmount = 112.0;
+const PaymentScreen = ({ route, navigation }) => {
+  const totalAmount = route?.params?.totalFee || 112.0;
 
   const [showDebitForm, setShowDebitForm] = useState(false);
   const [showUpiForm, setShowUpiForm] = useState(false);
@@ -286,12 +286,21 @@ const PaymentScreen = ({ navigation }) => {
           renderItem={renderItem}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
         />
+
+        {/* Pay Button */}
+        <TouchableOpacity
+          onPress={() => navigation.navigate('BookingSuccess')}
+          style={styles.payButton}
+        >
+          <Text style={styles.payText}>Pay ₹{totalAmount}</Text>
+        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
 };
 
 export default PaymentScreen;
+
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
@@ -451,5 +460,18 @@ const styles = StyleSheet.create({
     color: 'red',
     fontSize: scale(11),
     fontFamily: FONT.regular,
+  },
+
+  payButton: {
+    backgroundColor: '#0A74DA',
+    paddingVertical: verticalScale(14),
+    margin: scale(16),
+    borderRadius: scale(8),
+    alignItems: 'center',
+  },
+
+  payText: {
+    color: '#fff',
+    fontWeight: '600',
   },
 });

@@ -20,6 +20,7 @@ import BookingDoctorCard from '../components/BookingDoctorCard';
 import DetailRow from '../components/DetailRow';
 import PaymentRow from '../components/PaymentRow';
 import api from '../../../api/client';
+import { useNavigation } from '@react-navigation/native';
 
 const BookingDetails = () => {
   const bookingId = useSelector(state => state.hospital.consultation.bookingId);
@@ -27,6 +28,8 @@ const BookingDetails = () => {
   const [bookingData, setBookingData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  const navigation = useNavigation();
 
   useEffect(() => {
     if (bookingId) {
@@ -172,7 +175,14 @@ const BookingDetails = () => {
       </ScrollView>
 
       {/* Pay Button */}
-      <TouchableOpacity style={styles.payButton}>
+      <TouchableOpacity
+        onPress={() =>
+          navigation.navigate('Payments', {
+            totalFee: bookingData?.payment?.totalPayable,
+          })
+        }
+        style={styles.payButton}
+      >
         <Text style={styles.payText}>
           Pay ₹{bookingData.payment?.totalPayable}
         </Text>

@@ -43,6 +43,7 @@ export default function LoginScreen({ navigation }) {
       return;
     }
   };
+
   const handleSendOtp = async () => {
     if (loading) return;
     setError('');
@@ -67,15 +68,19 @@ export default function LoginScreen({ navigation }) {
       const payload =
         activeTab === 'phone' ? { phone: value } : { email: value };
 
-      await authApi.sendOtp(payload);
+      const res = await authApi.sendOtp(payload);
 
+      console.log('send otp', res);
       setLoading(false);
 
       navigation.navigate('OTP', { value, type: activeTab });
     } catch (err) {
       console.log('send otp error', err);
       setLoading(false);
-      setError(err?.response?.data?.message || 'Something went wrong');
+      setError(
+        err?.response?.data?.message ||
+          'Something went wrong. Please try again.',
+      );
     }
   };
 
@@ -182,12 +187,9 @@ export default function LoginScreen({ navigation }) {
 
         {/* BUTTON */}
         <TouchableOpacity
-          style={[
-            styles.btn,
-            (loading || !!error || !value) && { opacity: 0.6 },
-          ]}
+          style={[styles.btn, (loading || !value) && { opacity: 0.6 }]}
           onPress={handleSendOtp}
-          disabled={loading || !!error || !value}
+          disabled={loading || !value}
         >
           <Text style={styles.btnText}>
             {loading ? 'Sending OTP...' : 'Send OTP'}

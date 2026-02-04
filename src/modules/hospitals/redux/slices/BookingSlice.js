@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-  mode: 'all',
+  mode: 'both',
   selectedDate: null,
   selectedTime: null,
   consultationType: null,

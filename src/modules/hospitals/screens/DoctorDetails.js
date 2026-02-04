@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   ScrollView,
   ActivityIndicator,
+  Alert,
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -114,6 +115,15 @@ const DoctorDetails = ({ route, navigation }) => {
   }, [selectedDate]);
 
   const handleBookAppointment = () => {
+    if (!selectedTime) {
+      Alert.alert(
+        'Missing details',
+        'Please select your preferred time slot before booking your appointment.',
+        [{ text: 'OK' }],
+      );
+
+      return;
+    }
     setShowModal(true);
     dispatch(setConsultationType('SELF'));
   };

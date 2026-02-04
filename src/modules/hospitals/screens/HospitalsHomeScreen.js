@@ -109,7 +109,7 @@ const HospitalsHomeScreen = () => {
 
   const goInstantMode = () => {
     dispatch(setConsultationMode('instant'));
-    navigation.navigate('PatientDetails');
+    navigation.navigate('Video');
   };
 
   const goToDepartments = () => {

@@ -17,12 +17,18 @@ import HospitalFilterPopup from '../components/HospitalFilterPopup';
 
 import { hospitalApi } from '../../../api/hospitalApi';
 import { scale } from '../../../utils/styling';
+import { useSelector } from 'react-redux';
 
 const LATITUDE = 17.385044;
 const LONGITUDE = 78.486671;
 
 const HospitalsScreen = ({ navigation }) => {
-  const [mode, setMode] = useState('BOTH');
+  const consultationMode = useSelector(
+    state => state.hospital.consultation.mode,
+  );
+  console.log(consultationMode.toUpperCase());
+  const [mode, setMode] = useState(consultationMode.toUpperCase());
+  console.log(mode);
   const [hospitals, setHospitals] = useState([]);
   const [overrideResults, setOverrideResults] = useState(null); // 🔑 KEY FIX
   const [favorites, setFavorites] = useState({});
@@ -32,12 +38,12 @@ const HospitalsScreen = ({ navigation }) => {
   /* ================= LOAD HOSPITALS ================= */
   const loadHospitals = async selectedMode => {
     setLoading(true);
-    setMode(selectedMode);
+    // setMode(selectedMode);
     setOverrideResults(null); // reset search/filter safely
 
     try {
       const res = await hospitalApi.getHospitalsByMode({
-        mode: selectedMode,
+        mode,
         latitude: LATITUDE,
         longitude: LONGITUDE,
       });
@@ -54,8 +60,8 @@ const HospitalsScreen = ({ navigation }) => {
   };
 
   useEffect(() => {
-    loadHospitals('BOTH');
-  }, []);
+    loadHospitals();
+  }, [mode]);
 
   /* ================= DATA SOURCE ================= */
   const dataSource = overrideResults !== null ? overrideResults : hospitals;
@@ -88,7 +94,7 @@ const HospitalsScreen = ({ navigation }) => {
               key={item}
               label={item}
               active={mode === item}
-              onPress={() => loadHospitals(item)}
+              onPress={() => setMode(item)}
             />
           ))}
         </View>

@@ -59,8 +59,9 @@ const HospitalDetails = ({ route }) => {
       <TouchableOpacity
         style={styles.bookbtn}
         onPress={() =>
-          navigation.navigate('DoctorsList', {
+          navigation.navigate('HospitalsTab', {
             hospitalId: HOSPITAL_ID,
+            screen: 'DoctorsScreen',
           })
         }
       >

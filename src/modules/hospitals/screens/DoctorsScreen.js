@@ -10,9 +10,16 @@ import DoctFilterButton from '../components/DoctScreen-FilterButton';
 import DoctModalButton from '../components/DoctScreen-FilterModal';
 import DoctList from '../components/DoctScreen-DoctorList';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useSelector } from 'react-redux';
 const DoctorsScreen = () => {
+  const category = useSelector(state => state.hospital.consultation.category);
+
+  console.log(category);
+
   const [search, setSearch] = useState('');
-  const [selectedFilter, setSelectedFilter] = useState('All');
+  const [selectedFilter, setSelectedFilter] = useState(() =>
+    category.name ? category.name : 'All',
+  );
   const [showFilter, setShowFilter] = useState(false);
   const [sortBy, setSortBy] = useState(null);
   const [department, setDepartment] = useState('All');

@@ -46,8 +46,8 @@ const DepartmentsSection = ({
                 title={item.name}
                 imageUrl={{ uri: item.imageUrl }}
                 onPress={() =>
-                  navigation.navigate('DoctorsList', {
-                    category: item,
+                  navigation.navigate('HospitalsTab', {
+                    screen: 'DoctorsScreen',
                   })
                 }
               />

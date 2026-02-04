@@ -73,16 +73,21 @@ export default function FindDoctorsScreen() {
   };
 
   // 🔹 Navigation handler (ADDED)
-  const handleNavigation = () => {
+  const handleNavigation = item => {
     console.log(mode);
     if (mode === 'online') {
-      navigation.navigate('DoctorsList');
+      navigation.navigate('HospitalsTab', {
+        screen: 'DoctorsScreen',
+      });
     } else if (mode === 'offline') {
       navigation.navigate('HospitalsScreen');
     } else if (mode === 'instant') {
       navigation.navigate('PatientDetails');
     } else {
-      navigation.navigate('DoctorsList');
+      // navigation.navigate('DoctorsList');
+      navigation.navigate('HospitalsTab', {
+        screen: 'DoctorsScreen',
+      });
     }
   };
 
@@ -104,7 +109,7 @@ export default function FindDoctorsScreen() {
           }),
         );
 
-        handleNavigation();
+        handleNavigation(item);
       }}
     >
       <Image

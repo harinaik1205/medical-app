@@ -31,6 +31,7 @@ import SearchScreen from '../screens/SearchScreen';
 import PatientDetails from '../screens/PatientDetails';
 import HospitalsHomeScreen from '../screens/HospitalsHomeScreen';
 import { verticalScale } from '../../../utils/styling';
+import BookingSuccess from '../screens/BookingSuccess';
 
 const HospitalTabNavigator = () => {
   const Tab = createBottomTabNavigator();
@@ -39,7 +40,7 @@ const HospitalTabNavigator = () => {
 
   return (
     <Tab.Navigator
-      initialRouteName="HospitalsHomeScreeen"
+      initialRouteName="HospitalsHomeScreen"
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
@@ -143,6 +144,7 @@ const HospitalStackNavigator = () => {
       <Stack.Screen name="BookingDetails" component={BookingDetails} />
       <Stack.Screen name="SearchScreen" component={SearchScreen} />
       <Stack.Screen name="PatientDetails" component={PatientDetails} />
+      <Stack.Screen name="BookingSuccess" component={BookingSuccess} />
     </Stack.Navigator>
   );
 };

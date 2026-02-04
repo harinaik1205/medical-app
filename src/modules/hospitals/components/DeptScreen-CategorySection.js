@@ -1,21 +1,29 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   FlatList,
   StyleSheet,
-} from "react-native";
-import { scale, verticalScale } from "../../../utils/styling";
-import { COLORS, SIZES } from "../../../config/constants";
-import CategoryCard from "./CategoryCard";
+} from 'react-native';
+import { scale, verticalScale } from '../../../utils/styling';
+import { COLORS, SIZES } from '../../../config/constants';
+import CategoryCard from './CategoryCard';
+import { useNavigation } from '@react-navigation/native';
 
-const CategorySection = ({ title, data, onViewAll, showViewAll = true, loading = false }) => {
+const CategorySection = ({
+  title,
+  data,
+  onViewAll,
+  showViewAll = true,
+  loading = false,
+}) => {
+  const navigation = useNavigation();
   return (
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.title}>{title}</Text>
-        {showViewAll && !loading &&(
+        {showViewAll && !loading && (
           <TouchableOpacity onPress={onViewAll}>
             <Text style={styles.viewAll}>View All</Text>
           </TouchableOpacity>
@@ -24,9 +32,9 @@ const CategorySection = ({ title, data, onViewAll, showViewAll = true, loading =
 
       {loading ? (
         <View>
-          {[1, 2].map((row) => (
+          {[1, 2].map(row => (
             <View key={row} style={styles.skeletonRow}>
-              {[1, 2, 3].map((item) => (
+              {[1, 2, 3].map(item => (
                 <View key={item} style={styles.skeletonItem}>
                   <View style={styles.skeletonCircle} />
                   <View style={styles.skeletonText} />
@@ -38,19 +46,24 @@ const CategorySection = ({ title, data, onViewAll, showViewAll = true, loading =
       ) : (
         <FlatList
           data={data}
-          keyExtractor={(item) => item.id.toString()}
+          keyExtractor={item => item.id.toString()}
           numColumns={3}
           scrollEnabled={false}
           renderItem={({ item }) => (
             <CategoryCard
               title={item.name}
               imageUrl={{ uri: item.imageUrl }}
+              onPress={() =>
+                navigation.navigate('HospitalsTab', {
+                  category: item,
+                  screen: 'DoctorsScreen',
+                })
+              }
             />
           )}
           columnWrapperStyle={styles.columnWrapper}
         />
       )}
-
     </View>
   );
 };
@@ -65,47 +78,45 @@ const styles = StyleSheet.create({
     paddingBottom: verticalScale(10),
   },
   header: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     marginBottom: verticalScale(16),
   },
   title: {
     fontSize: SIZES.xLarge,
-    fontWeight: "600",
+    fontWeight: '600',
     color: COLORS.black,
   },
   viewAll: {
     fontSize: SIZES.medium,
-    fontWeight: "500",
+    fontWeight: '500',
     color: COLORS.blue,
   },
   columnWrapper: {
-    justifyContent: "space-between",
+    justifyContent: 'space-between',
     marginBottom: verticalScale(16),
   },
   skeletonItem: {
-    alignItems: "center",
+    alignItems: 'center',
     width: scale(90),
   },
   skeletonCircle: {
     width: scale(100),
     height: scale(100),
     borderRadius: scale(100),
-    backgroundColor: COLORS.lightgray || "#E5E7EB",
+    backgroundColor: COLORS.lightgray || '#E5E7EB',
     marginBottom: verticalScale(8),
   },
   skeletonText: {
     width: scale(50),
     height: verticalScale(10),
     borderRadius: scale(4),
-    backgroundColor: COLORS.lightgray || "#E5E7EB",
+    backgroundColor: COLORS.lightgray || '#E5E7EB',
   },
   skeletonRow: {
-  flexDirection: "row", 
-  justifyContent: "space-between",
-  marginBottom: verticalScale(16),
-},
-
-
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: verticalScale(16),
+  },
 });
