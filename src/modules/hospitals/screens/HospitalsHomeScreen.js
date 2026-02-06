@@ -7,9 +7,8 @@ import {
   Image,
   ScrollView,
   TouchableOpacity,
-  ActivityIndicator,
 } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Geolocation from 'react-native-geolocation-service';
 import LinearGradient from 'react-native-linear-gradient';
@@ -28,8 +27,8 @@ import SOSButton from '../../../components/SosButton';
 import RecentAppointments from '../components/Home-RecentAppointments';
 import HospitalsSection from '../components/Home-Hospitals';
 
-const HospitalsHomeScreen = () => {
-  const navigation = useNavigation();
+const HospitalsHomeScreen = ({ navigation }) => {
+  //const navigation = useNavigation();
   const tabBarHeight = useBottomTabBarHeight();
   const dispatch = useDispatch();
   const [favorites, setFavorites] = useState({});
@@ -86,8 +85,8 @@ const HospitalsHomeScreen = () => {
       console.log(latitude, longitude);
       const res = await hospitalApi.getNearbyHospitals({
         mode: 'BOTH',
-        latitude: 17.385,
-        longitude: 78.4867,
+        latitude: 17.385044,
+        longitude: 78.486671,
       });
       setNearbyHospitals(res?.data?.data || []);
     } catch (err) {
@@ -119,6 +118,15 @@ const HospitalsHomeScreen = () => {
 
   const goToHospitals = () => {
     navigation.navigate('HospitalsScreen');
+  };
+  const onDepartmentPress = item => {
+    console.log('Pressed department:', item.name);
+
+    navigation.getParent().navigate('DoctorsList', {
+      categoryId: item.id,
+      categoryName: item.name,
+      mode: 'offline',
+    });
   };
 
   return (
@@ -195,6 +203,7 @@ const HospitalsHomeScreen = () => {
           categories={categories}
           onViewAll={goToDepartments}
           loading={loadingDepartments}
+          onCategoryPress={onDepartmentPress}
         />
 
         {deptError && <Text style={styles.errorText}>{deptError}</Text>}

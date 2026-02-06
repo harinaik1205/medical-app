@@ -17,8 +17,12 @@ const CategorySection = ({
   onViewAll,
   showViewAll = true,
   loading = false,
+  onCategoryPress,
 }) => {
   const navigation = useNavigation();
+  const handleCategoryPress = item => {
+    onCategoryPress?.(item);
+  };
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -50,16 +54,18 @@ const CategorySection = ({
           numColumns={3}
           scrollEnabled={false}
           renderItem={({ item }) => (
-            <CategoryCard
-              title={item.name}
-              imageUrl={{ uri: item.imageUrl }}
-              onPress={() =>
-                navigation.navigate('HospitalsTab', {
-                  category: item,
-                  screen: 'DoctorsScreen',
-                })
-              }
-            />
+            <TouchableOpacity onPress={() => handleCategoryPress(item)}>
+              <CategoryCard
+                title={item.name}
+                imageUrl={{ uri: item.imageUrl }}
+                onPress={() =>
+                  navigation.navigate('HospitalsTab', {
+                    category: item,
+                    screen: 'DoctorsScreen',
+                  })
+                }
+              />
+            </TouchableOpacity>
           )}
           columnWrapperStyle={styles.columnWrapper}
         />

@@ -4,16 +4,17 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import DepartmentsScreen from '../screens/DepartmentsScreen';
 import DoctorsScreen from '../screens/DoctorsScreen';
-// import HospitalsHomeScreen from '../screens/HospitalsHomeScreen';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HospitalsScreen from '../screens/HospitalsScreen';
 import MainHomeScreen from '../../../screens/MainHomeScreen';
 
 import WomenScreen from '../screens/WomenScreen';
+
 import FontAwesomeIcon from 'react-native-vector-icons/FontAwesome';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import FeatherIcon from 'react-native-vector-icons/Feather';
 import AntDesignIcon from 'react-native-vector-icons/AntDesign';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Platform, View } from 'react-native';
 import { COLORS } from '../../../config/constants';
@@ -30,8 +31,19 @@ import DoctorDetails from '../screens/DoctorDetails';
 import SearchScreen from '../screens/SearchScreen';
 import PatientDetails from '../screens/PatientDetails';
 import HospitalsHomeScreen from '../screens/HospitalsHomeScreen';
-import { verticalScale } from '../../../utils/styling';
 import BookingSuccess from '../screens/BookingSuccess';
+import { verticalScale } from '../../../utils/styling';
+
+import WomenDepartmentsScreen from '../women/screens/WomenDepartmentsScreen';
+import WomenHospitalsScreen from '../women/screens/WomenHospitalsScreen';
+import WomenHospitalDetails from '../women/screens/WomenHospitalDetails';
+import WomenDoctorsScreen from '../women/screens/WomenDoctorsScreen';
+import WomenDoctorDetails from '../women/screens/WomenDoctorDetails';
+import WomenAppointmentBooking from '../women/screens/WomenAppointmentBooking';
+import WomenBookingDetails from '../women/screens/WomenBookingDetails';
+import WomenBookingSuccess from '../women/screens/WomenBookingSuccess';
+import WomenSearchScreen from '../women/screens/WomenSearchScreen';
+import WomenReminders from '../women/screens/WomenReminders';
 
 const HospitalTabNavigator = () => {
   const Tab = createBottomTabNavigator();
@@ -145,6 +157,37 @@ const HospitalStackNavigator = () => {
       <Stack.Screen name="SearchScreen" component={SearchScreen} />
       <Stack.Screen name="PatientDetails" component={PatientDetails} />
       <Stack.Screen name="BookingSuccess" component={BookingSuccess} />
+
+      {/* <Stack.Screen name="HospitalsHomeScreen" component={HospitalsHomeScreen}/> */}
+
+      <Stack.Screen
+        name="WomenDepartmentsScreen"
+        component={WomenDepartmentsScreen}
+      />
+      <Stack.Screen
+        name="WomenHospitalScreen"
+        component={WomenHospitalsScreen}
+      />
+      <Stack.Screen
+        name="WomenHospitalDetails"
+        component={WomenHospitalDetails}
+      />
+      <Stack.Screen name="WomenDoctorsScreen" component={WomenDoctorsScreen} />
+      <Stack.Screen name="WomenDoctorDetails" component={WomenDoctorDetails} />
+      <Stack.Screen
+        name="WomenAppointmentBooking"
+        component={WomenAppointmentBooking}
+      />
+      <Stack.Screen
+        name="WomenBookingDetails"
+        component={WomenBookingDetails}
+      />
+      <Stack.Screen
+        name="WomenBookingSuccess"
+        component={WomenBookingSuccess}
+      />
+      <Stack.Screen name="WomenSearchScreen" component={WomenSearchScreen} />
+      <Stack.Screen name="WomenReminders" component={WomenReminders} />
     </Stack.Navigator>
   );
 };
